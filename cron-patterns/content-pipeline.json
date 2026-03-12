@@ -1,0 +1,57 @@
+[
+  {
+    "_comment": "Writer agent - draft new content batch. Runs when queue needs filling.",
+    "id": "content-draft-writer",
+    "label": "Weekly Content Draft Batch",
+    "agentId": "writer",
+    "schedule": "0 0 * * 0",
+    "scheduleComment": "Sunday 6pm CST (00:00 UTC Mon). Fills queue for the coming week.",
+    "task": "Draft a batch of 10-15 social posts for the coming week. Topics from YOUR_REPO_PATH/content/CONTENT-STRATEGY.md. Audience: YOUR_TARGET_AUDIENCE. Voice: YOUR_BRAND_VOICE. Quality gate: strip AI patterns, no hedging, no passive voice, each post must earn its place. Stage all posts to YOUR_REPO_PATH/data/staging-posts.json. When done: sessions_spawn marketer with 'Content batch ready at YOUR_REPO_PATH/data/staging-posts.json. N posts on [topics]. Review and queue.' Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_WRITER_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 3,
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  },
+  {
+    "_comment": "Marketer agent - publish scheduled posts. Runs 3x weekdays.",
+    "id": "content-publish-marketer-morning",
+    "label": "Morning Social Post",
+    "agentId": "marketer",
+    "schedule": "30 14 * * 1-5",
+    "scheduleComment": "8:30am CST Mon-Fri (14:30 UTC). Adjust for your timezone.",
+    "task": "Publish the next scheduled post from YOUR_REPO_PATH/data/content-queue.json to all configured platforms. Check platform auth before posting (test API call first). If auth fails: sessions_spawn ops immediately with platform and error. After posting: log to YOUR_REPO_PATH/data/post-performance.json. Do not post to Discord. Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_MARKETER_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 3,
+      "note": "Clone this for afternoon (19:15 UTC) and evening (02:00 UTC) slots.",
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  },
+  {
+    "_comment": "Newsletter draft - runs weekly, Writer agent.",
+    "id": "newsletter-draft-writer",
+    "label": "Weekly Newsletter Draft",
+    "agentId": "writer",
+    "schedule": "0 15 * * 2",
+    "scheduleComment": "Tuesday 9am CST (15:00 UTC). Draft needs to be ready for Thursday publish.",
+    "task": "Draft this week's newsletter. Include: strong hook for the opening paragraph, main insight or story from the past week, 3-5 'Worth Your Click' links (curated, relevant to YOUR_AUDIENCE). Target 400-700 words. Quality gate: strip AI patterns, read-aloud test. Save to YOUR_REPO_PATH/content/newsletters/YYYY-MM-DD-newsletter.md. sessions_spawn orchestrator: 'Newsletter draft ready at [path]. Ready for human review before Thursday 7am publish.' Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_WRITER_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 3,
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  }
+]

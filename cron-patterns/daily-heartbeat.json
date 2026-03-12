@@ -1,0 +1,19 @@
+{
+  "_comment": "Daily heartbeat cron template. Replace all [PLACEHOLDER] values. Deploy first.",
+  "id": "heartbeat-YOUR_AGENT_ID",
+  "label": "Heartbeat - YOUR_AGENT_ID",
+  "agentId": "YOUR_AGENT_ID",
+  "schedule": "0 15,19,23 * * 1-5",
+  "scheduleComment": "9am/1pm/5pm CST Mon-Fri. Adjust for your timezone (all cron times are UTC).",
+  "task": "Run your domain health checks per HEARTBEAT.md. Do NOT post to Discord. If all checks pass: output HEARTBEAT_OK to workspace. If actionable issue found: fix or route it, log to memory/YYYY-MM-DD.md. Use absolute paths only. Never use ~/. Base path: /home/node/.openclaw/agents/YOUR_AGENT_ID/workspace/",
+  "timezone": "YOUR_TIMEZONE",
+  "channel": "discord",
+  "channelId": "YOUR_CHANNEL_ID",
+  "enabled": true,
+  "metadata": {
+    "template_version": "1.0",
+    "deploy_order": 1,
+    "note": "Replace YOUR_AGENT_ID, YOUR_CHANNEL_ID, YOUR_TIMEZONE with real values",
+    "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+  }
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "_comment": "Weekly reporting cron. Runs during business hours window only. Replace placeholders.",
+    "id": "weekly-report-orchestrator",
+    "label": "Weekly Fleet Performance Report",
+    "agentId": "orchestrator",
+    "schedule": "0 19 * * 5",
+    "scheduleComment": "Friday 1pm CST (19:00 UTC). Adjust for your timezone and report window.",
+    "task": "Generate weekly fleet performance summary. Read finance reports from YOUR_REPO_PATH/finance/reports/. Read content metrics from YOUR_REPO_PATH/data/post-performance.json. Read ops incident log from YOUR_REPO_PATH/ops/incidents.json. Write consolidated summary to YOUR_REPO_PATH/reports/weekly-YYYY-MM-DD.md. Post a brief (5 lines max, plain text) summary to Discord channel YOUR_CHANNEL_ID only if inside report window (YOUR_BUSINESS_HOURS YOUR_TIMEZONE). Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_ORCHESTRATOR_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 4,
+      "note": "Deploy last. Only enable after heartbeats and content pipeline are stable.",
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  },
+  {
+    "_comment": "Weekly finance summary cron. Finance agent only. Runs in reporting window.",
+    "id": "weekly-report-finance",
+    "label": "Weekly MRR and Revenue Report",
+    "agentId": "finance",
+    "schedule": "0 18 * * 5",
+    "scheduleComment": "Friday 12pm CST (18:00 UTC). Runs before orchestrator weekly report.",
+    "task": "Calculate weekly MRR from payment processor. Compare to prior week and 30-day rolling average. Generate report at YOUR_REPO_PATH/finance/reports/mrr-YYYY-MM.json. Flag any anomalies (>10% change) to orchestrator via sessions_spawn. Do NOT post to Discord unless explicitly instructed. Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_FINANCE_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 4,
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  }
+]

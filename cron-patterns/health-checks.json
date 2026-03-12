@@ -1,0 +1,39 @@
+[
+  {
+    "_comment": "Ops agent - infrastructure health check. Runs every 4 hours.",
+    "id": "health-check-ops",
+    "label": "Infrastructure Health Check",
+    "agentId": "ops",
+    "schedule": "0 */4 * * *",
+    "scheduleComment": "Every 4 hours. Ops runs more frequently than other agents.",
+    "task": "Run infrastructure health checks per HEARTBEAT.md. Check: (1) All cron jobs - any missed 2+ consecutive runs? (2) API tokens - any expiring within 72h? Attempt refresh. (3) Disk space on /home/node/projects/ - below 10% free? (4) Error logs - any repeated error in last 4h? Fix what you can. Log all incidents to YOUR_REPO_PATH/ops/incidents.json. If token expires within 48h and cannot be auto-refreshed: post to Discord YOUR_OPS_CHANNEL_ID - this is the one exception to the silence rule. Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_OPS_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 1,
+      "note": "Deploy this first. Before any other crons.",
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  },
+  {
+    "_comment": "Finance agent - daily revenue anomaly detection.",
+    "id": "health-check-finance",
+    "label": "Daily Revenue Health Check",
+    "agentId": "finance",
+    "schedule": "0 12 * * *",
+    "scheduleComment": "6am CST daily (12:00 UTC). Finance checks revenue before business day starts.",
+    "task": "Run daily revenue health checks per HEARTBEAT.md. Check: (1) Revenue anomaly vs 7-day and 30-day averages (flag if >15% deviation). (2) New cancellations or downgrades in last 24h. (3) MRR reconciliation - does today match yesterday +/- expected changes? (4) Failed payment retries pending >48h (P1 - sessions_spawn orchestrator). Log all findings to YOUR_REPO_PATH/finance/reports/. sessions_spawn orchestrator only for P1 revenue issues. Otherwise stay silent. Use absolute paths only. Never use ~/.",
+    "timezone": "YOUR_TIMEZONE",
+    "channel": "discord",
+    "channelId": "YOUR_FINANCE_CHANNEL_ID",
+    "enabled": true,
+    "metadata": {
+      "template_version": "1.0",
+      "deploy_order": 2,
+      "starter_kit": "AI Agent Fleet Starter Kit by BuildProven"
+    }
+  }
+]
