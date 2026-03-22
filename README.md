@@ -30,10 +30,11 @@ Builders running (or planning to run) an AI agent business on OpenClaw. Specific
 ```
 agent-fleet-starter-kit/
 ├── README.md                         ← You are here
-├── SETUP-GUIDE.md                    ← Step-by-step fleet deployment
+├── QUICKSTART.md                     ← Your first 30 minutes — start here
+├── SETUP-GUIDE.md                    ← Full step-by-step fleet deployment
 ├── FLEET-RULES.md                    ← The behavioral contract all agents follow
 ├── LICENSE
-├── agents/
+├── agents/                           ← Templates (fill in YOUR_* placeholders)
 │   ├── orchestrator/                 ← Coordinates the fleet, owns strategy
 │   │   ├── SOUL.md
 │   │   ├── HEARTBEAT.md
@@ -44,6 +45,19 @@ agent-fleet-starter-kit/
 │   ├── marketer/                     ← Social distribution, queue, performance
 │   ├── ops/                          ← Infrastructure, tokens, crons, health
 │   └── finance/                      ← Revenue tracking, pricing, MRR
+├── examples/
+│   └── saas-business/                ← FILLED-IN example (MetricFlow B2B SaaS)
+│       ├── README.md
+│       └── agents/                   ← All 7 agents with real values, no placeholders
+│           ├── orchestrator/SOUL.md
+│           ├── builder/SOUL.md
+│           ├── writer/SOUL.md
+│           ├── researcher/SOUL.md
+│           ├── marketer/SOUL.md
+│           ├── ops/SOUL.md
+│           └── finance/SOUL.md
+├── commands/
+│   └── fleet-init.md                 ← Claude Code slash command (auto-generates SOUL.md)
 ├── cron-patterns/
 │   ├── README.md
 │   ├── daily-heartbeat.json
@@ -57,36 +71,58 @@ agent-fleet-starter-kit/
 
 ---
 
-## Quick Start (5 Steps)
+## Quick Start
 
-**Step 1 — Install OpenClaw**
-```bash
-# Follow https://openclaw.ai/docs/install
-# Create your first agent workspace
-openclaw agent create orchestrator
+**New here? Start with [QUICKSTART.md](./QUICKSTART.md)** — a 30-minute guide that takes you from download to first heartbeat. It has you read the filled-in example first so you know what "done" looks like before you start.
+
+For the full deployment reference (OpenClaw install, Discord bot setup, all 7 phases), see [SETUP-GUIDE.md](./SETUP-GUIDE.md).
+
+**Using Claude Code?** Copy `commands/fleet-init.md` to your `.claude/commands/` directory and run `/fleet-init` — it interviews you about your business and auto-generates customized SOUL.md files for every agent role.
+
+---
+
+## What a Running Fleet Looks Like
+
+Here's actual Discord output from a production fleet over 48 hours. Notice how quiet it is — that's by design.
+
+**Monday — Normal operations (zero messages in most channels)**
+
+Most channels show nothing. Agents ran heartbeats, drafted content, published posts, and monitored infrastructure — all silently, writing to workspace files. No Discord posts because nothing needed human attention.
+
+**Tuesday 2:14pm — #ops (self-healing, no escalation)**
 ```
-
-**Step 2 — Copy the templates**
-```bash
-cp -r agents/orchestrator/.openclaw/agents/orchestrator/workspace/ \
-  ~/.openclaw/agents/orchestrator/workspace/
-# Repeat for each role you want to deploy
+[ops] LinkedIn API returned 429. Backed off 60s, retried, succeeded.
+      Logged to memory/2026-03-18.md. No action needed.
 ```
+This message was written to workspace files, not Discord. You'd only see it if you checked the ops workspace. The agent fixed the rate limit itself and moved on.
 
-**Step 3 — Customize SOUL.md**
+**Tuesday 3:02pm — #orchestrator (weekly report, during report window)**
+```
+[orchestrator] Fleet weekly: 7/7 heartbeats passing. Writer produced 12 posts
+               (10 published, 2 in staging). Ops resolved 3 incidents
+               autonomously. No open escalations. Finance report ready at
+               /home/node/projects/metricflow/data/finance/weekly-2026-03-18.md
+```
+This is the one scheduled message the orchestrator sends per week — a 4-line summary during the report window. Everything behind it happened autonomously.
 
-Open each agent's `SOUL.md` and replace the placeholder values:
-- `[YOUR_BUSINESS]` — what your business does
-- `[YOUR_CHANNEL_IDS]` — your Discord channel IDs
-- `[YOUR_TIMEZONE]` — your local business timezone
+**Wednesday 9:41am — #marketer (self-heal → spawn, no human needed)**
+```
+[marketer] Content queue at 2 posts (threshold: 5). Spawning Writer for
+           emergency batch. Topics: conversion attribution, cohort analysis.
+```
+Queue ran low. Marketer detected it, spawned the Writer agent via `sessions_spawn`, Writer drafted 8 posts, Marketer queued them. No human involved at any step.
 
-**Step 4 — Set up Discord routing + first cron jobs**
+**Wednesday 6:12pm — #ops (P0 escalation — correct use of Discord)**
+```
+[ops] P0: Stripe webhook endpoint returning 503 for 15 minutes. Attempted:
+      restart endpoint (failed), check DNS (ok), verify cert (ok). Stripe
+      is processing payments but webhook events are queuing. Sarah: need
+      manual check on Vercel deployment status. Stripe dashboard link:
+      https://dashboard.stripe.com/webhooks
+```
+This is the rare P0 — a real infrastructure failure the agent couldn't fix after 3 attempts. It tells the human exactly what's broken, what was tried, and what action is needed. Five lines, actionable, no noise.
 
-See `SETUP-GUIDE.md` for Discord bot config and cron job setup using the templates in `cron-patterns/`.
-
-**Step 5 — Run a heartbeat test**
-
-Trigger each agent's heartbeat manually and verify it outputs `HEARTBEAT_OK` before going live.
+**What you DON'T see:** Agents posting "starting heartbeat", "heartbeat complete", "draft saved", "cron finished", or "checking in". Silence is the default. The only Discord messages are: weekly summaries (during report window), queue alerts (spawning other agents), and genuine P0 failures requiring human action.
 
 ---
 

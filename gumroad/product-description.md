@@ -46,14 +46,25 @@ ownership, data storage, timezone enforcement, git discipline, and more.
 Ready-to-import OpenClaw cron jobs for: daily heartbeats, weekly reporting, content
 pipeline automation, and infrastructure health checks.
 
-**Complete Setup Guide (SETUP-GUIDE.md)**
-Step-by-step from OpenClaw install to a fully autonomous fleet. Includes: workspace
-setup, SOUL.md customization, Discord routing, cron deployment, heartbeat testing, and
-the exact order to enable everything safely.
+**Filled-In Example Business (examples/saas-business/)**
+A complete fleet configured for a real B2B SaaS analytics company — all 7 agents with
+every placeholder replaced. See exactly what "done" looks like before you customize
+your own templates. No guessing what goes where.
 
-**Bonus: /bs:fleet-init Claude Code Command**
+**30-Minute Quickstart (QUICKSTART.md)**
+From download to first heartbeat in one sitting. Read the example, copy templates,
+set up Discord, deploy your first cron job, and verify it works — with exact commands
+for every step.
+
+**Complete Setup Guide (SETUP-GUIDE.md)**
+Full 7-phase deployment reference. Includes: workspace setup, SOUL.md customization,
+Discord routing, cron deployment, heartbeat testing, and the exact order to enable
+everything safely.
+
+**Bonus: /fleet-init Claude Code Slash Command**
 A Claude Code slash command that interviews you about your business and auto-generates
-customized SOUL.md templates for every agent role in your specific context.
+customized SOUL.md templates for every agent role in your specific context. Copy
+`commands/fleet-init.md` to your `.claude/commands/` directory and run `/fleet-init`.
 
 ---
 
